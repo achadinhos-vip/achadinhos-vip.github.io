@@ -1307,10 +1307,10 @@ html body h1 span,html body .chamada,html body .oc2-tit,html body #radarQuedas .
 }
 
 /* Reserva de espaço: evita a página "pular" quando a tarja de quedas e a faixa de preço chegam */
-#radarReserva{display:block;min-height:837px}
-@media(max-width:1000px){#radarReserva{min-height:771px}}
-@media(max-width:900px){#radarReserva{min-height:calc(503px + 82vw)}}
-@media(max-width:700px){#radarReserva{min-height:max(777px,calc(463px + 82vw))}}
+#radarReserva{display:block;min-height:650px}
+@media(max-width:1099px){#radarReserva{min-height:680px}}
+@media(max-width:899px){#radarReserva{min-height:705px}}
+@media(max-width:699px){#radarReserva{min-height:695px}}
 html body #topoFixo .faixa-orcamento{min-height:59px}
 @media(max-width:900px){html body #topoFixo .faixa-orcamento{min-height:100px}}
 @media(max-width:700px){html body #topoFixo .faixa-orcamento{min-height:52px}}
@@ -1345,7 +1345,42 @@ html body #lista .card .foto-wrap .cupom-faixa code{font:700 11px/1 "Poppins",sa
 html body #lista .card .foto-wrap .cupom-faixa button{font:700 10.5px/1 "Poppins",sans-serif!important;background:#D0FC00!important;color:#141413!important;border:0!important;border-radius:999px!important;padding:4px 8px!important;min-height:0!important;cursor:pointer}
 html body #lista .card .e1-cupom-info{font:500 12px/1.4 "Poppins",sans-serif;color:#141413;margin:0 0 8px}
 
-@media(max-width:360px){html body #filtro #lista .card .precos .p{font-size:20px!important;letter-spacing:-.01em!important}}</style></head>
+@media(max-width:360px){html body #filtro #lista .card .precos .p{font-size:20px!important;letter-spacing:-.01em!important}}
+/* Tarja corrida 'Abaixou o preço' (substitui o encarte alto) */
+html body #radarQuedas .rq2-in > .rq2-lado{display:none!important}
+html body #radarQuedas .tk-faixa{display:flex;align-items:center;height:46px;margin:0 auto 14px;max-width:1204px;background:#141413;border-radius:999px;overflow:hidden;color:#fff;font:600 14px/1 "Poppins",sans-serif}
+html body #radarQuedas .tk-rot{flex:none;display:flex;align-items:center;gap:7px;height:100%;padding:0 18px 0 20px;background:#D0FC00;color:#141413;font-weight:700;white-space:nowrap;border-radius:999px 0 0 999px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:26px}
+html body #radarQuedas .tk-janela{flex:1 1 auto;min-width:0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+html body #radarQuedas .tk-fita{display:flex;width:max-content;height:100%;animation:tkCorre 40s linear infinite}
+html body #radarQuedas .tk-faixa:hover .tk-fita,html body #radarQuedas .tk-faixa:focus-within .tk-fita{animation-play-state:paused}
+html body #radarQuedas .tk-grupo{display:flex;align-items:center;height:100%}
+html body #radarQuedas .tk-it{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:100%;padding:0 6px;white-space:nowrap;color:#fff;font:500 14px/1 "Poppins",sans-serif}
+html body #radarQuedas .tk-it b{color:#D0FC00;font-weight:700}
+html body #radarQuedas .tk-it span{font-weight:700;font-variant-numeric:tabular-nums}
+html body #radarQuedas .tk-it:focus-visible{outline:2px solid #D0FC00;outline-offset:-4px;border-radius:6px}
+@media (hover:hover){html body #radarQuedas .tk-it:hover{text-decoration:underline;text-underline-offset:3px}}
+html body #radarQuedas .tk-sep{font-style:normal;color:#6b6b66;padding:0 10px}
+html body #radarQuedas .tk-faixa > button.tk-ver{flex:none;height:34px!important;min-height:0!important;margin:0 6px 0 4px!important;padding:0 16px!important;border-radius:999px!important;background:#D0FC00!important;color:#141413!important;font:700 13px/1 "Poppins",sans-serif!important;white-space:nowrap}
+@keyframes tkCorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:700px){
+  html body #radarQuedas .tk-faixa{height:42px;margin:0 12px 12px;border-radius:12px}
+  html body #radarQuedas .tk-rot{padding:0 20px 0 12px;border-radius:12px 0 0 12px;font-size:12px}
+  html body #radarQuedas .tk-faixa > button.tk-ver{height:30px!important;padding:0 12px!important;font-size:12px!important;margin:0 6px 0 2px!important}
+  html body #radarQuedas .tk-it{font-size:13px}
+}
+@media (max-width:420px){html body #radarQuedas .tk-rot span{display:none}html body #radarQuedas .tk-rot{padding:0 18px 0 12px}}
+@media (prefers-reduced-motion:reduce){
+  html body #radarQuedas .tk-fita{animation:none}
+  html body #radarQuedas .tk-janela{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  html body #radarQuedas .tk-grupo[aria-hidden]{display:none}
+}
+
+/* Cards de quedas em cascata vertical (troca a cada 4 s) */
+html body #radarQuedas #radarLista.cascata{display:grid!important;grid-template-columns:repeat(var(--k),minmax(0,1fr))!important;gap:16px!important;overflow:hidden!important;scroll-snap-type:none!important;padding:4px 2px 8px!important;max-width:1204px;margin-left:auto!important;margin-right:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+html body #radarQuedas #radarLista.cascata>.rq2-card{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;align-self:stretch}
+html body #radarQuedas #radarLista.cascata>.rq2-card.cs-fora{display:none!important}
+@media(max-width:699px){html body #radarQuedas #radarLista.cascata{gap:10px!important;padding:4px 12px 8px!important}}
+</style></head>
 <body data-tema="beleza">
 <a class="pular" href="#filtro">Ir para as ofertas</a>
 <div class="topo-fixo" id="topoFixo">
@@ -2577,6 +2612,108 @@ var info=c.querySelector('.info');if(info){var cup=info.querySelector(':scope > 
 function marcarMenor(){var l=window.OFERTAS_CARREGADAS||window.OFERTAS;if(!Array.isArray(l)||!l.length)return false;menor={};l.forEach(function(o){if(o&&o.mp)menor[o.id]=1});document.querySelectorAll('#lista .card[data-e1]').forEach(selo);return true}
 function iniciar(){proc();var ls=document.getElementById('lista');if(ls){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(proc,60)}).observe(ls,{childList:true,subtree:true})}
  setTimeout(function limpar(){var l=window.OFERTAS_CARREGADAS||window.OFERTAS;if(!(Array.isArray(l)&&l.length)&&!limpar.n){limpar.n=1;return setTimeout(limpar,4000)}setTimeout(function(){if(!document.getElementById('radarQuedas')){var rz=document.getElementById('radarReserva');if(rz)rz.remove()}},1500)},2500);if(!marcarMenor()){var n=0,iv=setInterval(function(){if(marcarMenor()||++n>120)clearInterval(iv)},250)}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar()})();</script></body>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar()})();
+(function(){
+  function montarTicker(){
+    var r=document.getElementById('radarQuedas');if(!r||r.querySelector('.tk-faixa'))return;
+    var lado=r.querySelector('.rq2-lado'),cards=[].slice.call(r.querySelectorAll('.rq2-card'));
+    if(!lado||!cards.length)return;
+    var itens=cards.map(function(c){
+      var t=c.innerText.replace(/\s+/g,' ');
+      var pct=(t.match(/[−-]\s?\d{1,2}%/)||[''])[0].replace('-','−');
+      var ph=c.querySelector('.rq2-hoje');var preco=ph?ph.textContent.trim():((t.match(/R\$\s?[\d.]+,\d{2}/)||[''])[0]);
+      var h=c.querySelector('h3,.rq2-tit,.rq2-nome');var nome=(h?h.textContent:(c.getAttribute('aria-label')||'').replace(/^.*?:\s*/,'')).trim();
+      if(nome.length>48)nome=nome.slice(0,46).replace(/\s+\S*$/,'')+'…';
+      return {id:c.getAttribute('data-det'),pct:pct,nome:nome,preco:preco};
+    }).filter(function(o){return o.id&&o.pct});
+    if(!itens.length)return;
+    itens.sort(function(a,b){return parseInt(b.pct.replace(/\D/g,''))-parseInt(a.pct.replace(/\D/g,''))});
+    function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})}
+    var html=itens.map(function(o){return '<button type="button" class="tk-it" data-tk="'+esc(o.id)+'"><b>'+esc(o.pct)+'</b> '+esc(o.nome)+(o.preco?' <span>'+esc(o.preco)+'</span>':'')+'</button>'}).join('<i class="tk-sep" aria-hidden="true">•</i>');
+    var f=document.createElement('div');f.className='tk-faixa';f.setAttribute('role','region');f.setAttribute('aria-label','Ofertas que abaixaram o preço');
+    f.innerHTML='<div class="tk-rot"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12L1.5 5h11z" fill="currentColor"/></svg><span>Abaixou o preço</span></div>'+
+      '<div class="tk-janela"><div class="tk-fita"><div class="tk-grupo">'+html+'<i class="tk-sep" aria-hidden="true">•</i></div><div class="tk-grupo" aria-hidden="true">'+html.replace(/<button /g,'<button tabindex="-1" ')+'<i class="tk-sep" aria-hidden="true">•</i></div></div></div>';
+    var ver=r.querySelector('.rq2-todas:not(.qd-ir)');
+    if(ver){var bv=document.createElement('button');bv.type='button';bv.className='tk-ver';bv.textContent=(ver.textContent.trim()||'Ver quedas')+' →';bv.setAttribute('aria-expanded',ver.getAttribute('aria-expanded')||'false');
+      bv.addEventListener('click',function(){ver.click();setTimeout(function(){bv.textContent=(ver.textContent.trim()||'Ver quedas')+' →';bv.setAttribute('aria-expanded',ver.getAttribute('aria-expanded')||'false')},50)});f.appendChild(bv)}
+    lado.parentNode.insertBefore(f,lado);lado.classList.add('tk-oculto');lado.style.setProperty('display','none','important');
+    var fita=f.querySelector('.tk-fita');
+    var larg=f.querySelector('.tk-grupo').getBoundingClientRect().width;
+    fita.style.animationDuration=Math.max(18,Math.round(larg/45))+'s';
+    f.addEventListener('click',function(e){var b=e.target.closest('.tk-it');if(!b)return;var c=r.querySelector('.rq2-card[data-det="'+b.getAttribute('data-tk')+'"]');if(c)c.click()});
+  }
+  montarTicker();
+  if(!document.querySelector('.tk-faixa')&&window.MutationObserver){
+    var obsTk=new MutationObserver(function(){montarTicker();if(document.querySelector('.tk-faixa'))obsTk.disconnect()});
+    obsTk.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){obsTk.disconnect()},20000);
+  }
+})();
+
+(function(){
+  var INTERVALO=4000, CASCATA=150, reduz=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  function colunas(){var w=window.innerWidth;return w>=1100?4:(w>=700?3:2)}
+  function iniciar(tr){
+    if(!tr||tr.dataset.cascata)return;
+    var cards=[].slice.call(tr.querySelectorAll(':scope > .rq2-card'));
+    if(cards.length<4)return;
+    tr.dataset.cascata='1';
+    var K=0,off=0,atual=[],parado=false,visivel=true,ocupado=false,ativo=false;
+    function limpar(){
+      cards.forEach(function(c){if(c.getAnimations)c.getAnimations().forEach(function(a){a.cancel()});c.style.gridArea='';c.style.zIndex='';c.classList.remove('cs-fora')});
+      tr.classList.remove('cascata');tr.style.gridAutoRows='';tr.style.removeProperty('--k');ativo=false;
+    }
+    function montar(){
+      limpar();
+      cards=[].slice.call(tr.querySelectorAll(':scope > .rq2-card'));if(cards.length<4)return;
+      if(tr.classList.contains('aberta'))return;
+      K=Math.min(colunas(),cards.length);
+      tr.classList.add('cascata');tr.style.setProperty('--k',K);
+      cards.forEach(function(c){c.style.gridArea='1 / 1'});
+      var maxH=0;cards.forEach(function(c){maxH=Math.max(maxH,c.getBoundingClientRect().height)});
+      if(maxH>0)tr.style.gridAutoRows=Math.ceil(maxH)+'px';
+      off=off%cards.length;atual=[];
+      cards.forEach(function(c){c.classList.add('cs-fora');c.style.gridArea=''});
+      for(var j=0;j<K;j++){var c=cards[(off+j)%cards.length];c.classList.remove('cs-fora');c.style.gridArea='1 / '+(j+1);atual[j]=c}
+      ativo=true;
+    }
+    function trocar(j,sai,entra){
+      entra.style.gridArea='1 / '+(j+1);entra.classList.remove('cs-fora');
+      sai.style.zIndex='0';entra.style.zIndex='1';
+      var a1=sai.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-22px)',opacity:0}],{duration:420,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'});
+      entra.animate([{transform:'translateY(40px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:720,delay:110,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      a1.onfinish=function(){if(atual.indexOf(sai)<0){sai.classList.add('cs-fora');sai.style.gridArea=''}sai.style.zIndex='';a1.cancel()};
+      atual[j]=entra;
+    }
+    function girar(){
+      if(!ativo||parado||!visivel||document.hidden||ocupado||reduz.matches||tr.classList.contains('aberta'))return;
+      if(cards.length<2*K)return;
+      ocupado=true;off=(off+K)%cards.length;
+      var prox=[];for(var j=0;j<K;j++)prox[j]=cards[(off+j)%cards.length];
+      prox.forEach(function(entra,j){var sai=atual[j];if(entra!==sai)setTimeout(function(){trocar(j,sai,entra)},j*CASCATA)});
+      setTimeout(function(){ocupado=false},K*CASCATA+900);
+    }
+    function pausar(){parado=true}
+    function seguir(){parado=false}
+    tr.addEventListener('mouseenter',pausar);tr.addEventListener('mouseleave',seguir);
+    tr.addEventListener('focusin',pausar);tr.addEventListener('focusout',seguir);
+    tr.addEventListener('touchstart',pausar,{passive:true});
+    tr.addEventListener('touchend',function(){setTimeout(seguir,INTERVALO)},{passive:true});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visivel=es[0].isIntersecting}).observe(tr);
+    new MutationObserver(function(){var ab=tr.classList.contains('aberta');if(ab&&ativo)limpar();else if(!ab&&!ativo)montar()}).observe(tr,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(function(){if(!tr.classList.contains('aberta'))montar()}).observe(tr,{childList:true});
+    var wAnt=window.innerWidth,tr0;
+    window.addEventListener('resize',function(){clearTimeout(tr0);tr0=setTimeout(function(){if(window.innerWidth!==wAnt){wAnt=window.innerWidth;if(!tr.classList.contains('aberta'))montar()}},200)});
+    montar();
+    setInterval(girar,INTERVALO);
+  }
+  function tentar(){iniciar(document.getElementById('radarLista'));return !!(document.getElementById('radarLista')||{dataset:{}}).dataset.cascata}
+  if(!tentar()&&window.MutationObserver){
+    var obsCs=new MutationObserver(function(){if(tentar())obsCs.disconnect()});
+    obsCs.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(function(){obsCs.disconnect()},20000);
+  }
+})();
+</script></body>
 
 </html>

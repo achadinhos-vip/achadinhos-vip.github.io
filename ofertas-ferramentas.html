@@ -1311,9 +1311,9 @@ html body h1 span,html body .chamada,html body .oc2-tit,html body #radarQuedas .
 @media(max-width:1099px){#radarReserva{min-height:680px}}
 @media(max-width:899px){#radarReserva{min-height:705px}}
 @media(max-width:699px){#radarReserva{min-height:695px}}
-html body #topoFixo .faixa-orcamento{min-height:59px}
-@media(max-width:900px){html body #topoFixo .faixa-orcamento{min-height:100px}}
-@media(max-width:700px){html body #topoFixo .faixa-orcamento{min-height:52px}}
+html body #topoFixo .faixa-orcamento{min-height:44px}
+@media(max-width:900px){html body #topoFixo .faixa-orcamento{min-height:79px}}
+@media(max-width:700px){html body #topoFixo .faixa-orcamento{min-height:48px}}
 
 /* Produto ampliado: foto sempre inteira (fotos verticais eram cortadas) */
 html body #detOferta .det-foto{position:relative!important;overflow:hidden!important}
@@ -1380,6 +1380,31 @@ html body #radarQuedas #radarLista.cascata{display:grid!important;grid-template-
 html body #radarQuedas #radarLista.cascata>.rq2-card{width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;align-self:stretch}
 html body #radarQuedas #radarLista.cascata>.rq2-card.cs-fora{display:none!important}
 @media(max-width:699px){html body #radarQuedas #radarLista.cascata{gap:10px!important;padding:4px 12px 8px!important}}
+
+/* Menus compactos (medidas próximas do Mercado Livre: texto 14px, linha ~32px) */
+html body #topoFixo .categorias-topo{padding-top:2px!important;padding-bottom:4px!important}
+html body #topoFixo #abas{gap:6px!important}
+html body #topoFixo #abas .aba,html body #topoFixo .vitrine-cupons{font-size:14px!important;font-weight:600!important;line-height:20px!important;padding:5px 14px!important;min-height:0!important;height:auto!important}
+html body #topoFixo .faixa-orcamento{padding-bottom:6px!important}
+html body #topoFixo #orcamento.orcamento{padding:4px 10px!important;min-height:0!important}
+html body #topoFixo #orcamento .orcamento-atalhos{gap:6px!important}
+html body #topoFixo #orcamento .orcamento-atalhos button{font-size:13px!important;line-height:18px!important;padding:5px 12px!important;min-height:0!important;height:auto!important}
+html body #topoFixo #orcamento .orcamento-input{height:30px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+html body #topoFixo #orcamento .orcamento-input input{font-size:16px!important;height:28px!important;line-height:28px!important}
+@media(max-width:700px){
+  html body #topoFixo #abas .aba,html body #topoFixo .vitrine-cupons{font-size:13px!important;padding:6px 12px!important;position:relative}
+  html body #topoFixo #orcamento .orcamento-atalhos button{font-size:12.5px!important;padding:6px 10px!important;position:relative}
+  html body #topoFixo #abas .aba::before,html body #topoFixo #orcamento .orcamento-atalhos button::before{content:"";display:block!important;position:absolute;inset:-6px 0}
+}
+html body #topoFixo .categorias-topo{padding:0!important}
+html body #topoFixo .categorias-topo>.wrap{padding-top:2px!important;padding-bottom:4px!important}
+html body #topoFixo #orcamento.orcamento.oc2{padding:4px 10px!important}
+html body #topoFixo #topo .wrap.principal{padding-top:8px!important;padding-bottom:8px!important}
+html body #topoFixo #formBusca.busca input{height:42px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+html body #topoFixo .topo-acoes a,html body #topoFixo .topo-acoes .vitrine-whatsapp,html body #topoFixo .topo-acoes .como-link{padding-top:6px!important;padding-bottom:6px!important;font-size:14px!important}
+@media(min-width:701px){html body #topoFixo #topo .marca img{max-height:36px!important;width:auto!important}}
+html body #topoFixo .categorias-topo>.wrap{min-height:0!important}
+html body #topoFixo #topo .wrap.principal{min-height:0!important}
 </style></head>
 <body data-tema="ferramentas">
 <a class="pular" href="#filtro">Ir para as ofertas</a>

@@ -470,6 +470,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
 })();
+
+(function(){
+  /* Link vindo das mensagens do Telegram/WhatsApp: /?ver=historico&b=nome#oferta-ID abre o gráfico de preço da oferta */
+  var u=new URLSearchParams(location.search);if(u.get('ver')!=='historico')return;
+  var m=location.hash.match(/^#oferta-([A-Za-z0-9_-]+)$/);if(!m)return;
+  var id=m[1],b=(u.get('b')||'').slice(0,80),t0=Date.now();
+  (function tenta(){
+    var card=document.getElementById('oferta-'+id),bt=card&&card.querySelector('[data-historico]');
+    var av=document.getElementById('avisoShare');
+    if(bt){if(av&&u.get('origem')==='canal')av.textContent='Esta é a oferta do nosso canal 👇';card.scrollIntoView({block:'center'});bt.click();return}
+    var carregou=document.querySelector('#lista>.card');
+    if(carregou&&Date.now()-t0>1500||Date.now()-t0>8000){
+      var q=document.getElementById('q'),f=document.getElementById('formBusca');
+      if(av&&b)av.textContent='Essa oferta saiu da vitrine. Veja ofertas parecidas 👇';
+      if(b&&q&&f){q.value=b;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}
+      return}
+    setTimeout(tenta,150);
+  })();
+})();
 </script></body>
 
 </html>

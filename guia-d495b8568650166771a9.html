@@ -21,15 +21,29 @@ html body #abas .aba[aria-pressed="true"]{
 }
 html body #q{border-radius:999px!important;border:1.5px solid #e4ddf5!important;background:#fff!important;color:#161426!important}
 html body #q:focus{border-color:#5b2be0!important;box-shadow:0 0 0 4px rgba(91,43,224,.12)!important}
-html body #lista.grade,html body .bb-rapidas.grade{grid-auto-flow:dense!important}
+html body #radarQuedas .tk-faixa{display:flex!important;align-items:center!important;gap:8px!important}
+html body #radarQuedas .tk-janela{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+html body #radarQuedas .tk-pausa,html body #radarQuedas .tk-ver{position:static!important;flex:0 0 auto!important}
+html body #lista.grade,html body .bb-rapidas.grade{grid-auto-flow:dense!important;align-items:stretch!important}
 html body #lista .card,html body #filtro .card,html body .bb-rapidas .card,html body .card{
+  display:flex!important;flex-direction:column!important;
   background:linear-gradient(180deg,#e8dfff 0%,#f7f4ff 100%)!important;
   border:1px solid rgba(91,43,224,.14)!important;
   border-radius:24px!important;
   box-shadow:0 12px 26px rgba(42,24,96,.08)!important;
 }
+html body #lista .card .foto-wrap,html body .bb-rapidas .card .foto-wrap{
+  flex:1 1 auto!important;display:flex!important;min-height:160px!important;
+}
 html body #lista .card .foto-wrap .img,html body .bb-rapidas .card .foto-wrap .img,html body .card .foto-wrap .img{
-  background:#fff!important;border-radius:16px!important;
+  flex:1 1 auto!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;
+  background:#fff!important;border-radius:16px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
+}
+html body #lista .card .foto-wrap img,html body .bb-rapidas .card .foto-wrap img,html body .card .foto-wrap img{
+  width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;padding:12px!important;
+}
+html body #lista .card .info,html body .bb-rapidas .card .info{
+  flex:0 0 auto!important;display:flex!important;flex-direction:column!important;gap:6px!important;
 }
 html body #lista .card .precos .p,html body .bb-rapidas .card .precos .p,html body .card .precos .p{
   color:#ff6b00!important;font-weight:800!important;
@@ -53,7 +67,9 @@ html body #lista .card[data-escala="4"] .precos .p,html body .bb-rapidas .card[d
 @media(min-width:900px){
   html body #lista.grade,html body .bb-rapidas.grade{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   html body #lista .card[data-escala="3"],html body .bb-rapidas .card[data-escala="3"]{grid-row:span 2!important}
+  html body #lista .card[data-escala="3"] .foto-wrap,html body .bb-rapidas .card[data-escala="3"] .foto-wrap{min-height:300px!important}
   html body #lista .card[data-escala="4"],html body .bb-rapidas .card[data-escala="4"]{grid-column:span 2!important;grid-row:span 2!important}
+  html body #lista .card[data-escala="4"] .foto-wrap,html body .bb-rapidas .card[data-escala="4"] .foto-wrap{min-height:340px!important}
 }
 @media(max-width:640px){
   html body #lista.grade,html body .bb-rapidas.grade{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}

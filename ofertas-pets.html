@@ -263,6 +263,36 @@ html body#v79 footer .convite-rodape .clube-botoes{width:100%!important}
 html body#v79 footer .convite-rodape .clube-botoes a{flex:1!important;justify-content:center!important}
 }
 @media(prefers-reduced-motion:reduce){html body#v79 .v79-slide{transition:none}}
+
+/* v81: grade em linhas iguais, sem buracos */
+html body#v79 #filtro #lista{grid-auto-rows:auto!important;grid-auto-flow:row dense!important;align-items:stretch!important;row-gap:30px!important}
+html body#v79 #filtro #lista>*{margin-bottom:0!important}
+html body#v79 #filtro #lista>.card{display:flex!important;flex-direction:column!important;height:auto!important;align-self:stretch!important}
+html body#v79 #filtro #lista>.ia-clube{grid-column:1/-1!important}
+/* botões sempre no rodapé do card */
+html body#v79 #filtro #lista .card .info{flex:1 1 auto!important;grid-template-rows:auto auto auto 1fr auto!important}
+html body#v79 #filtro #lista .card[data-escala] .info{align-content:stretch!important;flex:1 1 auto!important}
+html body#v79 #filtro #lista .card .info .aviso-bt,html body#v79 #filtro #lista .card .info .ir{align-self:end!important}
+html body#v79 #filtro #lista .card .info .precos .a-partir{font-size:10.5px!important;line-height:1!important;color:#8a8a8a!important;white-space:nowrap!important}
+/* fotos com fundo próprio: menos moldura cinza */
+html body#v79 #filtro #lista .card .foto-wrap .img img{padding:6%!important;border-radius:14px!important}
+/* card largo (65%+): bloco 2x2 em pé; a foto absorve a altura, informações no rodapé alinhadas aos vizinhos */
+@media(min-width:900px){
+html body#v79 #filtro #lista .card[data-escala="4"]{grid-column:span 2!important;grid-row:span 2!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+html body#v79 #filtro #lista .card[data-escala="4"] .foto-wrap{flex:1 1 auto!important;width:100%!important;aspect-ratio:auto!important;min-height:320px!important;height:auto!important;align-self:stretch!important}
+html body#v79 #filtro #lista .card[data-escala="4"] .foto-wrap .img{position:absolute!important;inset:0!important;height:100%!important;aspect-ratio:auto!important}
+html body#v79 #filtro #lista .card[data-escala="4"] .info{flex:0 0 auto!important;padding-top:14px!important}
+html body#v79 #filtro #lista .card[data-escala="4"] .info h3{font-size:20px!important;-webkit-line-clamp:2!important}
+html body#v79 #filtro #lista .card[data-escala="4"] .info .precos .p{font-size:28px!important}
+}
+/* topo Shop: foto em cartão (fotos com cenário não viram um bloco solto) */
+html body#v79 .v79-slide img{mix-blend-mode:normal;background:#fff;border-radius:26px;box-shadow:0 24px 50px -18px rgba(20,20,19,.35);padding:14px;width:auto;aspect-ratio:1/1;max-width:40%;object-fit:contain;right:8%}
+@media(max-width:699px){html body#v79 .v79-slide img{top:166px;height:150px;padding:8px;border-radius:18px;max-width:44%}}
+@media(max-width:699px){
+html body#v79 #filtro #lista .card .info{grid-template-areas:"marca" "tit" "preco" "prova" "aviso" "ir" "mais"!important;grid-template-rows:auto auto auto auto 1fr auto auto!important}
+}
+/* lateral sem rolagem própria */
+html body#v79 #filtro .v79-lado{position:static!important;max-height:none!important;overflow:visible!important}
 </style></head>
 <body id="v79" data-tema="pets">
 <a class="pular" href="#filtro">Ir para as ofertas</a>
@@ -447,7 +477,7 @@ html body #filtro #lista.v78m>*{align-self:start!important;margin-bottom:var(--v
   html body #filtro #lista .card .info .aviso-bt{font-size:11px!important;padding:6px 8px!important}
 }
 </style><script>(function(){var R=4,pend=0;
-function lay(){pend=0;var l=document.getElementById('lista');if(!l)return;var cs=getComputedStyle(l);
+function lay(){pend=0;var l=document.getElementById('lista');if(!l||document.body.id==='v79')return;var cs=getComputedStyle(l);
  if(cs.display!=='grid'){l.classList.remove('v78m');return}
  if(!l.classList.contains('v78m')){var g=parseFloat(cs.rowGap)||16;l.style.setProperty('--v78g',g+'px');l.classList.add('v78m')}
  var g2=parseFloat(l.style.getPropertyValue('--v78g'))||16,k=l.children,hs=[];for(var e=0;e<l.children.length;e++){var c=l.children[e],o=c.querySelector&&c.querySelector('.etq-desc,.off'),mm=o&&o.textContent.match(/(\d{1,2})\s*%/),pc=mm?+mm[1]:0,es=pc>=65?'4':pc>=50?'3':pc>=35?'2':'1';if(c.classList.contains('card')&&c.dataset.escala!==es)c.dataset.escala=es}

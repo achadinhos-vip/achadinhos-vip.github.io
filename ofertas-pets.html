@@ -1386,6 +1386,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     if (of && window.fbq) fbq('trackCustom','IrParaLoja',{oferta:of.dataset.visitar});
   });
   $('#formBusca').addEventListener('submit', e => { e.preventDefault(); fecharAuto(); $('#q').blur(); [marca,termo] = acharMarca($('#q').value); cat = ''; v88Solta(); paginaAtual = 1; desenharLista(); irParaLista(); });
+  function v88Campo(){const v=(($('#q')||{}).value||'').trim();if(v.length<2)return false;const mt=acharMarca(v);if(mt[0]===marca&&mt[1]===termo)return false;[marca,termo]=mt;cat='';v88Solta();paginaAtual=1;return true;}
   function v88Solta(){if(!termo&&!marca)return;modo='explorar';SEL.clear();loja='';linha='';somenteCupons=false;destaque='';if(faixa)salvarLimiteOrcamento(0,false);}
   let v88MarcaW='',v88MarcaK='';function v88TemMarca(o){if(v88MarcaK!==marca){v88MarcaK=marca;v88MarcaW=palavras(marca).join(' ');}return !!v88MarcaW&&indice(o)._s.includes(' '+v88MarcaW+' ');}
   let tb; $('#q').addEventListener('input', e => { clearTimeout(tb); const v = e.target.value; if (v.trim().length === 1) return; tb = setTimeout(() => { sugerir(v); [marca,termo] = acharMarca(v); cat=''; v88Solta(); paginaAtual = 1; desenharLista(); }, 220); });
@@ -1436,7 +1437,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     }catch(_){return false;}
   }
 
-  function iniciar(){ if(['perfumaria','beleza'].includes(location.hash.slice(1))){cat='Beleza e Perfumaria';linha=location.hash.slice(1);}if(['pecas','acessorios'].includes(location.hash.slice(1))){cat='Automotivo';linha=location.hash.slice(1);} loja=''; vencimentoCupom=OFERTAS.filter(o=>o.cupom?.expira&&o.cupom.expira<=Date.now()/1000).length; if(['salvas','vistas','para-voce'].includes(location.hash.slice(1))) modo=location.hash.slice(1); const retomou=restaurarSelecao(); iniciarOrcamento(); abrirCompartilhada(); desenharFixos(); desenharLista(); ajustarTopo(); addEventListener('resize', ajustarTopo);if('ResizeObserver' in window)new ResizeObserver(ajustarTopo).observe($('#topoFixo'));
+  function iniciar(){ if(['perfumaria','beleza'].includes(location.hash.slice(1))){cat='Beleza e Perfumaria';linha=location.hash.slice(1);}if(['pecas','acessorios'].includes(location.hash.slice(1))){cat='Automotivo';linha=location.hash.slice(1);} loja=''; vencimentoCupom=OFERTAS.filter(o=>o.cupom?.expira&&o.cupom.expira<=Date.now()/1000).length; if(['salvas','vistas','para-voce'].includes(location.hash.slice(1))) modo=location.hash.slice(1); const retomou=restaurarSelecao(); iniciarOrcamento(); abrirCompartilhada(); v88Campo(); desenharFixos(); desenharLista(); ajustarTopo(); addEventListener('resize', ajustarTopo);if('ResizeObserver' in window)new ResizeObserver(ajustarTopo).observe($('#topoFixo'));
     if (!retomou && !window.LISTA_CLUBE && (destaque || !$('#avisoShare').hidden || window.CAT_INICIAL || modo!=='explorar')) setTimeout(irParaLista, 400); }
   window.__CLUBE_ABRIR_PEDIDOS=function(){modo='explorar';desenharFixos();const b=document.querySelector('#abas .aba[data-cat="Vocês pediram"]');if(b)b.click();irParaLista();};
   if (OFERTAS.length) iniciar();
@@ -1444,7 +1445,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     const direto=!!window.LISTA_CLUBE||/[?&](q|retomar|ver)=/.test(location.search)||/^#oferta-/.test(location.hash);
     const completo=(direto?Promise.resolve():new Promise(res=>{const ir=()=>setTimeout(res,0);if(document.readyState==='complete')ir();else addEventListener('load',ir,{once:true});setTimeout(res,2500);})).then(()=>fetch('ofertas.json', {cache:'no-cache'})).then(r => { if(!r.ok) throw Error('Catálogo indisponível'); return r.json(); }).then(d => { if(!Array.isArray(d)) throw Error('Catálogo inválido'); return juntar(d); });
     if(!direto) fetch('ofertas-inicio.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => Array.isArray(d)&&d.length ? d : null).then(d => { if(iniciado||!d||!d.length) return; d = d.filter(window.__OF_SEGURA); d.forEach(window.__MARCAR_OF); OFERTAS = d; window.OFERTAS_PARCIAIS = true; document.documentElement.classList.add('ofertas-parciais'); iniciado=true; iniciar(); }).catch(() => {});
-    completo.then(d => { d = d.filter(window.__OF_SEGURA); d.forEach(window.__MARCAR_OF); OFERTAS = d; window.OFERTAS_PARCIAIS = false; window.OFERTAS_CARREGADAS = d; document.documentElement.classList.remove('ofertas-parciais'); if(iniciado){ desenharFixos(); desenharLista(); } else { iniciado=true; iniciar(); } })
+    completo.then(d => { d = d.filter(window.__OF_SEGURA); d.forEach(window.__MARCAR_OF); OFERTAS = d; window.OFERTAS_PARCIAIS = false; window.OFERTAS_CARREGADAS = d; document.documentElement.classList.remove('ofertas-parciais'); if(iniciado){ v88Campo(); desenharFixos(); desenharLista(); } else { iniciado=true; iniciar(); } })
     .catch(() => { if(!iniciado) $('#lista').innerHTML = '<div class="vazio"><b>Não conseguimos carregar as ofertas</b>Atualize a página em alguns instantes.</div>'; }); }
 })();
 </script>

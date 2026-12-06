@@ -570,7 +570,40 @@ html body#v79.v87 .v87-banners{grid-template-columns:1fr}
 html body#v79.v87 .v87-faixa-cupom{flex-direction:column;align-items:flex-start}
 html body#v79.v87 .v79-trilho{grid-auto-columns:70%!important}
 }
-@media(min-width:700px){html body#v79.v87 #filtro .v79-lado .v79-cats{min-height:369px}}</style></head>
+@media(min-width:700px){html body#v79.v87 #filtro .v79-lado .v79-cats{min-height:369px}}</style><style id="v88-css">
+html body.v88-busca #v79Hero{display:none!important}
+/* marcas: texto simples "Marca (n)", sem cor, sem pílula, dentro da caixa */
+html body#v79 #lateral{overflow:hidden!important}
+html body#v79 #lateral #lateralCorpo{position:static!important}
+html body#v79 #lateral:not(.mc-aberto) #lateralCorpo{max-height:178px!important;overflow:hidden!important}
+html body#v79 #lateral.mc-aberto #lateralCorpo{max-height:380px!important;overflow-y:auto!important;overscroll-behavior:contain}
+html body#v79 #lateral #lateralCorpo label,html body#v79 #lateral #lateralCorpo label.destaque,html body#v79 #lateral #lateralCorpo label:has(input:checked){display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;padding:5px 2px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#222!important;font:400 13px/1.3 Poppins,sans-serif!important;transform:none!important;float:none!important}
+html body#v79 #lateral #lateralCorpo label span{flex:1 1 auto;min-width:0;text-align:left!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#222!important;font-weight:400!important}
+html body#v79 #lateral #lateralCorpo label:has(input:checked) span{font-weight:600!important}
+html body#v79 #lateral #lateralCorpo label small{display:none!important}
+html body#v79 #lateral #lateralCorpo summary{text-align:left!important}
+html body#v79 #lateral #lateralCorpo label input{appearance:auto!important;-webkit-appearance:checkbox!important;width:15px!important;height:15px!important;margin:0!important;border:0!important;background:none!important;accent-color:#222!important;flex:none}
+html body#v79 #lateral #lateralCorpo label input::after{display:none!important}
+html body#v79 #lateral .mc-topo .mc-bt{background:none!important;color:#222!important;border:1px solid #CFCFCF!important;width:28px!important;height:28px!important;border-radius:4px!important;font-size:18px!important;box-shadow:none!important}
+html body#v79 #lateral .mc-topo span{font-size:14px!important}
+html body#v79 #lateralCorpo .lat-mais,html body#v79 #lateralCorpo .lat-limpar{background:none!important;border:0!important;color:#222!important;text-decoration:underline;padding:4px 2px!important;box-shadow:none!important}
+html body#v79 .marcas-chips button,html body#v79 .marcas-chips button[aria-pressed="true"]{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#222!important;padding:4px 6px!important;font:400 13px/1.3 Poppins,sans-serif!important}
+html body#v79 .marcas-chips button[aria-pressed="true"]{font-weight:600!important;text-decoration:underline}
+html body#v79 .marcas-chips button small{display:none!important}
+/* topo: carrossel mais alto e produto maior */
+html body#v79.v87 .v79-hero{height:440px!important}
+html body#v79.v87 .v79-slide img{top:14px!important;height:calc(100% - 46px)!important;width:56%!important;right:1.5%!important}
+html body#v79.v87 .v79-txt{max-width:40%!important;left:36px!important}
+@media(max-width:1180px){html body#v79.v87 .v79-hero{height:400px!important}}
+@media(max-width:699px){
+html body#v79 #lateral #lateralCorpo summary{display:none!important}
+html body#v79 #lateral #lateralCorpo label,html body#v79 #lateral #lateralCorpo label.destaque,html body#v79 #lateral #lateralCorpo label:has(input:checked){display:inline-flex!important;width:auto!important;max-width:100%!important;margin-right:14px!important;vertical-align:top}
+html body#v79 #lateral:not(.mc-aberto) #lateralCorpo{max-height:62px!important}
+html body#v79.v87 .v79-hero{height:360px!important}
+html body#v79.v87 .v79-slide img{top:10px!important;height:calc(100% - 40px)!important;width:54%!important;right:1%!important}
+html body#v79.v87 .v79-txt{max-width:46%!important;left:14px!important}
+}
+</style></head>
 <body id="v79" class="v87" data-tema="ferramentas">
 <a class="pular" href="#filtro">Ir para as ofertas</a>
 <div class="v87-topo"><div class="v87-in"><span>Ofertas da Shopee e do Mercado Livre com preço conferido</span><span class="v87-topo-links"><a href="https://t.me/achadinhos_vip_oficial" target="_blank" rel="noopener" data-canal="telegram-topo">Telegram</a><a href="https://chat.whatsapp.com/KfhKEQ34I7X8WumAA7NXxe" target="_blank" rel="noopener" data-canal="whatsapp-topo">WhatsApp</a></span></div></div><div class="topo-fixo" id="topoFixo">
@@ -1037,7 +1070,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
   }
   function desenharEscolhidos(){
     const sec=$('#escolhidos');
-    const base=OFERTAS.filter(o=>!marcaSem&&(!marca||o.mc===marca)&&(!SEL.size||selecionada(o))&&(!somenteCupons||cupomValido(o))&&correspondeLinha(o)&&naCat(o)&&(!faixa||(o.p>0&&o.p<=faixa))&&(!loja||(o.l||'M')===loja));
+    const base=OFERTAS.filter(o=>!marcaSem&&(!marca||o.mc===marca||v88TemMarca(o))&&(!SEL.size||selecionada(o))&&(!somenteCupons||cupomValido(o))&&correspondeLinha(o)&&naCat(o)&&(!faixa||(o.p>0&&o.p<=faixa))&&(!loja||(o.l||'M')===loja));
     sec.hidden=!!window.LISTA_CLUBE||somenteCupons||modo!=='explorar'||!!termo.trim()||!base.length;
     if(sec.hidden)return;
     const pontos=o=>Number.isFinite(o.pr)?o.pr:(o.mp&&(o.hist||[]).length>1?20:0)+(o.n||0)*3+(o.v?6:0)+(cupomValido(o)?4:0)+Math.min(10,(o.d||0)/5)+Math.max(0,12-(Date.now()/1000-Math.max(o.ts,o.cf||0))/3600);
@@ -1177,7 +1210,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     for (let i = 0; i < ws.length; i++){
       const w = ws[i]; let p = 0;
       if ((w[0] === '!' || q[0] === '!') && w !== q) continue;
-      if (w === q) p = 10; else if (ultima && q.length >= 4 && w.startsWith(q)) p = 7;
+      if (w === q) p = 10; else if (ultima && q.length >= ultima && w.startsWith(q)) p = 7;
       else if (q.length >= 6 && w[0] === q[0] && w.length >= q.length && umErro(q, w) && (w.length > q.length || [...w].sort().join('') === [...q].sort().join(''))) p = 3;
       if (p){ p += i < 3 ? 2 : 0; if (p > melhor) melhor = p; }
     }
@@ -1189,7 +1222,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     const qs = palavras(texto); if (!qs.length) return lista.map(o => [o, 0]);
     const out = [], aberta = !/\s$/.test(String(texto));   // espaço no fim = palavra terminada, sem prefixo
     for (const o0 of lista){ const o = indice(o0); let total = 0, achou = 0;
-      for (let k = 0; k < qs.length; k++){ let p = pontoPalavra(qs[k], o, aberta && k === qs.length - 1);
+      for (let k = 0; k < qs.length; k++){ let p = pontoPalavra(qs[k], o, aberta && k === qs.length - 1 ? (qs.length > 1 ? 1 : 4) : 0);
         if (!p && k + 1 < qs.length && o._w.includes(qs[k] + qs[k + 1])){ p = 20; achou++; k++; }   // "air fryer" acha "Airfryer"
         if (p){ total += p; achou++; } }
       if (exigirTodas ? achou === qs.length : achou > 0) out.push([o, total + achou * 20]); }
@@ -1232,7 +1265,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     const ws=String(txt).trim().split(/\s+/);marcaSem='';
     const todas=[...new Set([...OFERTAS.map(o=>o.mc).filter(Boolean),...MARCAS_CONHECIDAS])];
     for(let k=Math.min(3,ws.length);k>=1;k--){const pre=nm(ws.slice(0,k).join(' '));const m=todas.find(x=>nm(x)===pre);
-      if(m){const resto=ws.slice(k).join(' ');if(!OFERTAS.some(o=>o.mc===m)){marcaSem=m;return ['',''];}return [m,resto];}}
+      if(m){const resto=ws.slice(k).join(' ');if(!OFERTAS.some(o=>o.mc===m))return ['',String(txt).trim()];return [m,resto];}}
     return ['',String(txt).trim()];
   }
   const SEL=new Set(), ABERTOS=new Set();
@@ -1254,7 +1287,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
       let ms=contarMarcas(itens);
       if(nome==='Perfumes'){const n=itens.filter(ehArabe).length;if(n)ms=[['Árabes',n],...ms];}
       const aberto=ABERTOS.has(nome), lista=aberto?ms:ms.slice(0,6);
-      h+=`<details class="lat-grupo" open><summary>${esc(nome)}</summary>`+lista.map(([m,n])=>`<label class="${m==='Árabes'?'destaque':''}"><input type="checkbox" data-lat-marca="${esc(nome+'|'+m)}" ${SEL.has(nome+'|'+m)?'checked':''}><span>${esc(m)}</span><small>${n}</small></label>`).join('')
+      h+=`<details class="lat-grupo" open><summary>${esc(nome)}</summary>`+lista.map(([m,n])=>`<label class="${m==='Árabes'?'destaque':''}"><input type="checkbox" data-lat-marca="${esc(nome+'|'+m)}" ${SEL.has(nome+'|'+m)?'checked':''}><span>${esc(m)} (${n})</span></label>`).join('')
         +(ms.length>6?`<button type="button" class="lat-mais" data-lat-mais="${esc(nome)}">${aberto?'Ver menos':'Ver todas ('+ms.length+')'}</button>`:'')+'</details>';
     }
     $('#lateralCorpo').innerHTML=h;
@@ -1270,16 +1303,16 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     sincronizarOrcamento();
     atualizarCenario();
     const t=norm(termo).trim(), idsSalvos=new Set(clube.salvas.map(x=>x.id)), idsVistos=new Set(clube.vistas.map(x=>x.id));
-    const base=OFERTAS.filter(o=>!marcaSem&&(!marca||o.mc===marca)&&(!SEL.size||selecionada(o))&&(!somenteCupons||cupomValido(o))&&correspondeLinha(o)&&naCat(o)&&(!faixa||(o.p>0&&o.p<=faixa))&&(!loja||(o.l||'M')===loja)&&(modo!=='salvas'||idsSalvos.has(o.id))&&(modo!=='vistas'||idsVistos.has(o.id))&&(modo!=='para-voce'||clube.interesses.includes(o.c)));
+    const base=OFERTAS.filter(o=>!marcaSem&&(!marca||o.mc===marca||v88TemMarca(o))&&(!SEL.size||selecionada(o))&&(!somenteCupons||cupomValido(o))&&correspondeLinha(o)&&naCat(o)&&(!faixa||(o.p>0&&o.p<=faixa))&&(!loja||(o.l||'M')===loja)&&(modo!=='salvas'||idsSalvos.has(o.id))&&(modo!=='vistas'||idsVistos.has(o.id))&&(modo!=='para-voce'||clube.interesses.includes(o.c)));
     {const bm=OFERTAS.filter(o=>naCat(o)&&(!faixa||(o.p>0&&o.p<=faixa))&&(!loja||(o.l||'M')===loja));
      const top=contarMarcas(bm).slice(0,8);if(marca&&!top.some(x=>x[0]===marca))top.unshift([marca,bm.filter(o=>o.mc===marca).length]);
-     $('#marcasChips').innerHTML=top.length?'<span class="rot-m">Marcas:</span>'+top.map(([m,n])=>`<button type="button" data-marca="${esc(m)}" aria-pressed="${m===marca}">${esc(m)}<small>${n}</small></button>`).join(''):'';}
+     $('#marcasChips').innerHTML=top.length?'<span class="rot-m">Marcas:</span>'+top.map(([m,n])=>`<button type="button" data-marca="${esc(m)}" aria-pressed="${m===marca}">${esc(m)} (${n})</button>`).join(''):'';}
     desenharLateral();
     let achados,parecidas=false;
-    if(t){const r0=ordenar(buscar(base,termo,true).map(x=>x[0])),q0=(palavras(termo)[0]||'').replace(/^!/,''),ali=/^(?:leite|cafe|nescafe|capsula)$/.test(q0),nota=o=>(ali&&o.c==='Alimentos'?0:2)+(indice(o)._w.slice(0,3).includes(q0)?0:1);achados=q0?r0.map((o,i)=>[nota(o),i,o]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]):r0;}else achados=ordenar(base);
+    if(t){const sc=new Map(buscar(base,termo,true)),r0=ordenar([...sc.keys()]),nq=palavras(termo).length||1,q0=(palavras(termo)[0]||'').replace(/^!/,''),ali=/^(?:leite|cafe|nescafe|capsula)$/.test(q0),nota=o=>(sc.get(o)>=30*nq?0:4)+(ali&&o.c==='Alimentos'?0:2)+(indice(o)._w.slice(0,3).includes(q0)?0:1);achados=q0?r0.map((o,i)=>[nota(o),i,o]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]):r0;}else achados=ordenar(base);if(t&&!achados.length&&modo==='explorar'){let sc=new Map(buscar(OFERTAS,termo,true));if(!sc.size){const qs=palavras(termo);if(qs.length>=3){for(const o0 of OFERTAS){const o=indice(o0);let a=0,s=0,p0=0;qs.forEach((q,k)=>{const p=pontoPalavra(q,o,k===qs.length-1?4:0);if(p){a++;s+=p;if(!k)p0=1;}});if(p0&&a>=qs.length-1)sc.set(o,s+a*20);}parecidas=sc.size>0;}}achados=[...sc.keys()].sort((a,b)=>sc.get(b)-sc.get(a)||b.d-a.d);}
     if(ordem==='novas'&&(modo==='vistas'||modo==='salvas')){const pos=new Map((modo==='vistas'?clube.vistas:[...clube.salvas].reverse()).map((x,i)=>[x.id,i]));achados.sort((a,b)=>pos.get(a.id)-pos.get(b.id));}
     if(destaque&&!cat&&!t&&!faixa&&!loja&&modo==='explorar'){const d=OFERTAS.find(o=>o.id===destaque);if(d)achados=[d,...achados.filter(o=>o.id!==destaque)];}
-    const inicio=desenharPaginacao(achados.length);
+    document.body.classList.toggle('v88-busca',!!(t||marca));if(t){const top=contarMarcas(achados).slice(0,8);$('#marcasChips').innerHTML=top.length?'<span class="rot-m">Marcas:</span>'+top.map(([m,n])=>`<button type="button" data-marca="${esc(m)}" aria-pressed="${m===marca}">${esc(m)} (${n})</button>`).join(''):'';}const inicio=desenharPaginacao(achados.length);
     $('#info').textContent=`${achados.length} ${achados.length===1?'oferta':'ofertas'}`;
     $('#tituloSelecao').textContent=modo==='para-voce'?'Para você':modo==='salvas'?'Suas ofertas salvas':modo==='vistas'?'Vistas recentemente':cat?(linha==='perfumaria'?'Perfumaria':linha==='beleza'?'Beleza':linha==='pecas'?'Peças automotivas':linha==='acessorios'?'Acessórios automotivos':nomeCategoria(cat)):SEL.size?'Ofertas: '+[...new Set([...SEL].map(nomeSel))].join(', '):marca?'Ofertas '+marca+(termo?' · '+termo:''):termo?'Resultado da busca':somenteCupons?'Ofertas com cupom':faixa?'Achados até R$ '+(Number.isInteger(faixa)?faixa.toLocaleString('pt-BR'):brl(faixa)):'Todas as ofertas';
     if(window.LISTA_CLUBE&&modo==='explorar'&&!termo)$('#tituloSelecao').textContent='Ofertas desta lista';
@@ -1352,8 +1385,10 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     const of = e.target.closest('[data-visitar]');
     if (of && window.fbq) fbq('trackCustom','IrParaLoja',{oferta:of.dataset.visitar});
   });
-  $('#formBusca').addEventListener('submit', e => { e.preventDefault(); fecharAuto(); $('#q').blur(); [marca,termo] = acharMarca($('#q').value); cat = ''; paginaAtual = 1; desenharLista(); irParaLista(); });
-  let tb; $('#q').addEventListener('input', e => { clearTimeout(tb); const v = e.target.value; tb = setTimeout(() => { sugerir(v); [marca,termo] = acharMarca(v); cat=''; paginaAtual = 1; desenharLista(); }, 200); });
+  $('#formBusca').addEventListener('submit', e => { e.preventDefault(); fecharAuto(); $('#q').blur(); [marca,termo] = acharMarca($('#q').value); cat = ''; v88Solta(); paginaAtual = 1; desenharLista(); irParaLista(); });
+  function v88Solta(){if(!termo&&!marca)return;modo='explorar';SEL.clear();loja='';linha='';somenteCupons=false;destaque='';if(faixa)salvarLimiteOrcamento(0,false);}
+  let v88MarcaW='',v88MarcaK='';function v88TemMarca(o){if(v88MarcaK!==marca){v88MarcaK=marca;v88MarcaW=palavras(marca).join(' ');}return !!v88MarcaW&&indice(o)._s.includes(' '+v88MarcaW+' ');}
+  let tb; $('#q').addEventListener('input', e => { clearTimeout(tb); const v = e.target.value; if (v.trim().length === 1) return; tb = setTimeout(() => { sugerir(v); [marca,termo] = acharMarca(v); cat=''; v88Solta(); paginaAtual = 1; desenharLista(); }, 220); });
   $('#q').addEventListener('focus', e => { if (e.target.value.trim().length >= 2) sugerir(e.target.value); });
   $('#q').addEventListener('keydown', e => { if (e.key === 'Escape') fecharAuto(); });
   $('#paginacao').addEventListener('click',e=>{

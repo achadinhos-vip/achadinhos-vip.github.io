@@ -78,7 +78,7 @@ h.addEventListener('mouseenter',function(){parado=true});h.addEventListener('mou
 h.addEventListener('focusin',function(){parado=true});h.addEventListener('focusout',function(){parado=false});
 addEventListener('load',function(){var p1=ss[1]&&ss[1].querySelector('img');if(p1)p1.loading='eager'});
 ligar()})();</script><div id="radarReserva" aria-hidden="true"></div>
-<main class="wrap lista-pagina"><div class="cabecalho-interno"><h1>Achados para pets</h1><p class="sub-lista">Ração, caminhas, arranhadores e higiene para cães e gatos, ordenados pelos critérios do Clube.</p><p class="meta-lista">100 achados selecionados · Atualizada em 06/12/2026 às 09:27</p></div><section class="lista-intro" aria-label="Sobre esta lista"><p>Reunimos 100 ofertas para pets, de R$ 6,51 a R$ 151,96, no Shopee, com desconto médio de 61% informado pela loja. Os preços são conferidos várias vezes por dia pelo nosso sistema e a oferta sai da lista quando acaba. Confira valor, frete e prazo na loja antes de finalizar a compra.</p><details><summary>Dicas para escolher</summary><ul><li>Ração: confira a faixa de idade e o porte indicados na embalagem.</li><li>Caminha e coleira: meça o seu pet antes de escolher o tamanho.</li><li>Compare o preço por quilo ou por unidade entre os anúncios.</li></ul></details></section><div class="vitrine-abertura"><section class="hero" id="inicio" data-tema="pets" aria-labelledby="tituloHero">
+<main class="wrap lista-pagina"><div class="cabecalho-interno"><h1>Achados para pets</h1><p class="sub-lista">Ração, caminhas, arranhadores e higiene para cães e gatos, ordenados pelos critérios do Clube.</p><p class="meta-lista">100 achados selecionados · Atualizada em 06/12/2026 às 09:34</p></div><section class="lista-intro" aria-label="Sobre esta lista"><p>Reunimos 100 ofertas para pets, de R$ 6,51 a R$ 151,96, no Shopee, com desconto médio de 61% informado pela loja. Os preços são conferidos várias vezes por dia pelo nosso sistema e a oferta sai da lista quando acaba. Confira valor, frete e prazo na loja antes de finalizar a compra.</p><details><summary>Dicas para escolher</summary><ul><li>Ração: confira a faixa de idade e o porte indicados na embalagem.</li><li>Caminha e coleira: meça o seu pet antes de escolher o tamanho.</li><li>Compare o preço por quilo ou por unidade entre os anúncios.</li></ul></details></section><div class="vitrine-abertura"><section class="hero" id="inicio" data-tema="pets" aria-labelledby="tituloHero">
   <figure class="hero-scene" id="cenarioHero" ><img id="cenarioImagem" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async" fetchpriority="high" onerror="this.closest('.hero').dataset.semCena='true'"></figure>
   <div class="wrap">
     <div class="hero-copy">
@@ -576,35 +576,39 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
     $('#abas').innerHTML = `<button type="button" class="aba" data-cat="" aria-pressed="${!cat}">Ofertas</button>` + cs.map(([c]) => `<button type="button" class="aba" data-cat="${esc(c)}" aria-label="${esc(c)}" aria-pressed="${cat === c}">${icAba(c)}<span class="cat-label-full">${esc(nomeCategoria(c))}</span><span class="cat-label-short">${esc(c==='Casa e Cozinha'?'Casa':c==='Beleza e Perfumaria'?'Beleza':c==='Vocês pediram'?'Pedidos':nomeCategoria(c))}</span></button>`).join('');
   }
   // ---- busca: palavras em qualquer ordem, plural/singular, 1 erro de digitação, respeita a ordenação escolhida
-  const PARADAS = new Set(['de','da','do','das','dos','e','a','o','as','os','em','para','pra','com','p','c','por','no','na','um','uma']);
-  const raiz = w => (w.length > 3 && w.endsWith('s')) ? w.slice(0, -1) : w;
+  const PARADAS = new Set(['de','da','do','das','dos','e','a','o','as','os','em','para','pra','pras','pro','pros','com','p','c','por','no','na','nos','nas','um','uma','uns','umas','ao','aos','pelo','pela','ou','que','meu','minha']);
+  const raiz = w => w.length < 4 ? w : /(oes|aes|aos)$/.test(w) ? w.slice(0, -3) + 'ao' : (w.length > 4 && /[aeo]is$/.test(w)) ? w.slice(0, -2) + 'l'
+    : /ns$/.test(w) ? w.slice(0, -2) + 'm' : (w.length > 4 && /[rz]es$/.test(w)) ? w.slice(0, -2) : w.endsWith('s') ? w.slice(0, -1) : w;
   const palavras = s => { const ws = norm(s).split(/[^a-z0-9]+/).filter(w => w && !PARADAS.has(w)), out = [];
     for (let i = 0; i < ws.length; i++){ if (ws[i] === 'sem' && ws[i + 1]){ out.push('!' + raiz(ws[i + 1])); i++; } else out.push(raiz(ws[i])); }
     return out; };
-  function indice(o){ if (!o._w){ o._w = palavras(o.t); o._c = palavras(o.c); o._s = ' ' + o._w.join(' ') + ' ' + o._c.join(' ') + ' '; } return o; }
+  function indice(o){ if (!o._w){ o._w = palavras(o.t); o._c = palavras(o.c); o._j = o._w.slice(1).map((w, i) => o._w[i] + w); o._s = ' ' + o._w.join(' ') + ' ' + o._c.join(' ') + ' '; } return o; }
   function umErro(a, b){   // distância de edição <= 1
     const la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
     let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
     if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
     return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
   }
-  function pontoPalavra(q, o){
+  function pontoPalavra(q, o, ultima){   // palavra inteira; prefixo só na última palavra digitada (3+ letras); 1 letra a mais/menos ou invertida só em palavras de 6+ letras
     const ws = o._w; let melhor = 0;
     for (let i = 0; i < ws.length; i++){
       const w = ws[i]; let p = 0;
       if ((w[0] === '!' || q[0] === '!') && w !== q) continue;
-      if (w === q) p = 10; else if (q.length >= 2 && w.startsWith(q)) p = 7; else if (q.length >= 3 && w.includes(q)) p = 4;
-      else if (q.length >= 4 && umErro(q, w)) p = 3; else if (q.length >= 5 && w.length > q.length && umErro(q, w.slice(0, q.length))) p = 2;
+      if (w === q) p = 10; else if (ultima && q.length >= 4 && w.startsWith(q)) p = 7;
+      else if (q.length >= 6 && w[0] === q[0] && w.length >= q.length && umErro(q, w) && (w.length > q.length || [...w].sort().join('') === [...q].sort().join(''))) p = 3;
       if (p){ p += i < 3 ? 2 : 0; if (p > melhor) melhor = p; }
     }
-    if (!melhor && o._c.some(w => w === q || (q.length >= 3 && w.startsWith(q)))) melhor = 3;
+    if (!melhor && o._j.includes(q)) melhor = 9;   // "airfryer" acha "Air Fryer"
+    if (!melhor && o._c.includes(q)) melhor = 3;
     return melhor;
   }
   function buscar(lista, texto, exigirTodas){
     const qs = palavras(texto); if (!qs.length) return lista.map(o => [o, 0]);
-    const out = [];
+    const out = [], aberta = !/\s$/.test(String(texto));   // espaço no fim = palavra terminada, sem prefixo
     for (const o0 of lista){ const o = indice(o0); let total = 0, achou = 0;
-      for (const q of qs){ const p = pontoPalavra(q, o); if (p){ total += p; achou++; } }
+      for (let k = 0; k < qs.length; k++){ let p = pontoPalavra(qs[k], o, aberta && k === qs.length - 1);
+        if (!p && k + 1 < qs.length && o._w.includes(qs[k] + qs[k + 1])){ p = 20; achou++; k++; }   // "air fryer" acha "Airfryer"
+        if (p){ total += p; achou++; } }
       if (exigirTodas ? achou === qs.length : achou > 0) out.push([o, total + achou * 20]); }
     return out;
   }
@@ -689,7 +693,7 @@ ${o.cmp?`<a class="cmp ${o.cmp.p<o.p?'cmp-melhor':''}" href="${esc(o.cmp.u)}" ta
      $('#marcasChips').innerHTML=top.length?'<span class="rot-m">Marcas:</span>'+top.map(([m,n])=>`<button type="button" data-marca="${esc(m)}" aria-pressed="${m===marca}">${esc(m)}<small>${n}</small></button>`).join(''):'';}
     desenharLateral();
     let achados,parecidas=false;
-    if(t){let r=buscar(base,termo,true);if(!r.length){r=buscar(base,termo,false);parecidas=r.length>0;}achados=ordenar(r.map(x=>x[0]));}else achados=ordenar(base);
+    if(t){achados=ordenar(buscar(base,termo,true).map(x=>x[0]));}else achados=ordenar(base);
     if(ordem==='novas'&&(modo==='vistas'||modo==='salvas')){const pos=new Map((modo==='vistas'?clube.vistas:[...clube.salvas].reverse()).map((x,i)=>[x.id,i]));achados.sort((a,b)=>pos.get(a.id)-pos.get(b.id));}
     if(destaque&&!cat&&!t&&!faixa&&!loja&&modo==='explorar'){const d=OFERTAS.find(o=>o.id===destaque);if(d)achados=[d,...achados.filter(o=>o.id!==destaque)];}
     const inicio=desenharPaginacao(achados.length);

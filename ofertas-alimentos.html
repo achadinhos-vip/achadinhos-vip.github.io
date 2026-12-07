@@ -387,7 +387,15 @@ html body.ia-rolando #topoFixo{transform:none!important}
 #v89Topo:focus-visible{outline:3px solid #F7B529;outline-offset:2px}
 @media(max-width:600px){#v89Topo{right:14px;bottom:calc(var(--v89-barra,0px) + 14px)}}
 @media(prefers-reduced-motion:reduce){#v89Topo{transition:none}}
-</style><style id="v93-css">html body#v79 #topoFixo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style></head>
+</style><style id="v93-css">html body#v79 #topoFixo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style><style id="v95-css">
+@media (hover:hover) and (pointer:fine){
+html body#v79 #lista .card{transform:perspective(900px) rotateX(var(--v95x,0deg)) rotateY(var(--v95y,0deg)) translateY(var(--v95z,0px));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;will-change:transform;backface-visibility:hidden}
+html body#v79 #lista .card.v95-on{transition:transform .08s linear,box-shadow .2s ease;box-shadow:0 22px 40px -18px rgba(20,20,19,.35)!important;z-index:2}
+html body#v79 #lista .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--v95mx,50%) var(--v95my,50%),rgba(255,255,255,.28),transparent 45%)}
+html body#v79 #lista .card.v95-on::after{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){html body#v79 #lista .card{transform:none!important;transition:none!important}html body#v79 #lista .card::after{display:none}}
+</style></head>
 <body id="v79" data-tema="geral">
 <a class="pular" href="#filtro">Ir para as ofertas</a>
 <div class="topo-fixo" id="topoFixo">
@@ -1714,6 +1722,16 @@ function barra(){var f=document.getElementById('barraFixa');var h=0;if(f){var r=
 function ver(){b.classList.toggle('v89-on',scrollY>innerHeight*1.2);barra();}
 b.addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'});});
 addEventListener('scroll',ver,{passive:true});addEventListener('resize',ver);ver();
+})();</script><script>(function(){
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var L=document.getElementById('lista');if(!L)return;var atual=null,pend=null,raf=0,MAX=7;
+function pintar(){raf=0;if(!pend)return;var c=pend.c,r=c.getBoundingClientRect(),px=(pend.x-r.left)/r.width,py=(pend.y-r.top)/r.height;
+ c.style.setProperty('--v95y',((px-.5)*2*MAX).toFixed(2)+'deg');c.style.setProperty('--v95x',((.5-py)*2*MAX).toFixed(2)+'deg');
+ c.style.setProperty('--v95z','-4px');c.style.setProperty('--v95mx',(px*100).toFixed(1)+'%');c.style.setProperty('--v95my',(py*100).toFixed(1)+'%');}
+function soltar(c){if(!c)return;c.classList.remove('v95-on');['--v95x','--v95y','--v95z'].forEach(function(p){c.style.removeProperty(p)});}
+L.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var c=e.target.closest('.card');if(c!==atual){soltar(atual);atual=c;if(c)c.classList.add('v95-on');}
+ if(!c)return;pend={c:c,x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(pintar);},{passive:true});
+L.addEventListener('pointerleave',function(){soltar(atual);atual=null;pend=null;});
 })();</script></body>
 
 </html>

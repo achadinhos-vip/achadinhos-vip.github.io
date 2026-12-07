@@ -395,6 +395,19 @@ html body#v79 #lista .card::after{content:"";position:absolute;inset:0;border-ra
 html body#v79 #lista .card.v95-on::after{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){html body#v79 #lista .card{transform:none!important;transition:none!important}html body#v79 #lista .card::after{display:none}}
+</style><style id="v97-css">
+html body#v79 #filtro #lista .card .card-top .etq-desc.etq-desc:not(.etq-menor){overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;
+ font:800 clamp(16px,1.35vw,20px)/1 Poppins,sans-serif!important;letter-spacing:-.02em;padding:7px 11px!important;border-radius:10px!important;
+ background:linear-gradient(135deg,#C6EE1A 0%,#B2DE04 55%,#9CC400 100%)!important;color:#141413!important;
+ box-shadow:0 6px 16px -6px rgba(110,150,0,.65),inset 0 1px 0 rgba(255,255,255,.55)!important;border:0!important}
+html body#v79 #filtro #lista .card .card-top .etq-desc.etq-desc:not(.etq-menor)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;z-index:-1;pointer-events:none;
+ background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);transform:translateX(-160%) skewX(-18deg);
+ animation:v97brilho 3.2s ease-in-out infinite}
+html body#v79 #filtro #lista .card:nth-child(3n+2) .card-top .etq-desc.etq-desc:not(.etq-menor)::after{animation-delay:.9s}
+html body#v79 #filtro #lista .card:nth-child(3n) .card-top .etq-desc.etq-desc:not(.etq-menor)::after{animation-delay:1.8s}
+@keyframes v97brilho{0%{transform:translateX(-160%) skewX(-18deg)}45%,100%{transform:translateX(260%) skewX(-18deg)}}
+@media(max-width:600px){html body#v79 #filtro #lista .card .card-top .etq-desc.etq-desc:not(.etq-menor){font-size:16px!important;padding:6px 9px!important}}
+@media(prefers-reduced-motion:reduce){html body#v79 #filtro #lista .card .card-top .etq-desc.etq-desc:not(.etq-menor)::after{animation:none;display:none}}
 </style></head>
 <body id="v79" data-tema="pets">
 <a class="pular" href="#filtro">Ir para as ofertas</a>

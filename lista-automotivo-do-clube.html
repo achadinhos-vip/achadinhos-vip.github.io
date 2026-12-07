@@ -78,7 +78,7 @@ h.addEventListener('mouseenter',function(){parado=true});h.addEventListener('mou
 h.addEventListener('focusin',function(){parado=true});h.addEventListener('focusout',function(){parado=false});
 addEventListener('load',function(){var p1=ss[1]&&ss[1].querySelector('img');if(p1)p1.loading='eager'});
 ligar()})();</script><div id="radarReserva" aria-hidden="true"></div>
-<main class="wrap lista-pagina"><div class="cabecalho-interno"><h1>Achados para carro e moto</h1><p class="sub-lista">Acessórios, cuidados e equipamentos para o seu veículo, ordenados pelos critérios do Clube.</p><p class="meta-lista">100 achados selecionados · Atualizada em 07/12/2026 às 06:35</p></div><section class="lista-intro" aria-label="Sobre esta lista"><p>Reunimos 100 ofertas para carro e moto, de R$ 9,98 a R$ 712,79, no Shopee, com desconto médio de 52% informado pela loja. Os preços são conferidos várias vezes por dia pelo nosso sistema e a oferta sai da lista quando acaba. Confira valor, frete e prazo na loja antes de finalizar a compra.</p><details><summary>Dicas para escolher</summary><ul><li>Confira a compatibilidade com o modelo e o ano do seu veículo.</li><li>Capacete: verifique o selo do Inmetro e o tamanho (circunferência da cabeça).</li><li>Itens de 12V: veja o consumo e o tipo de conector antes de comprar.</li></ul></details></section><div class="vitrine-abertura"><section class="hero" id="inicio" data-tema="automotivo" aria-labelledby="tituloHero">
+<main class="wrap lista-pagina"><div class="cabecalho-interno"><h1>Achados para carro e moto</h1><p class="sub-lista">Acessórios, cuidados e equipamentos para o seu veículo, ordenados pelos critérios do Clube.</p><p class="meta-lista">100 achados selecionados · Atualizada em 07/12/2026 às 06:41</p></div><section class="lista-intro" aria-label="Sobre esta lista"><p>Reunimos 100 ofertas para carro e moto, de R$ 9,98 a R$ 712,79, no Shopee, com desconto médio de 52% informado pela loja. Os preços são conferidos várias vezes por dia pelo nosso sistema e a oferta sai da lista quando acaba. Confira valor, frete e prazo na loja antes de finalizar a compra.</p><details><summary>Dicas para escolher</summary><ul><li>Confira a compatibilidade com o modelo e o ano do seu veículo.</li><li>Capacete: verifique o selo do Inmetro e o tamanho (circunferência da cabeça).</li><li>Itens de 12V: veja o consumo e o tipo de conector antes de comprar.</li></ul></details></section><div class="vitrine-abertura"><section class="hero" id="inicio" data-tema="automotivo" aria-labelledby="tituloHero">
   <figure class="hero-scene" id="cenarioHero" ><img id="cenarioImagem" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async" fetchpriority="high" onerror="this.closest('.hero').dataset.semCena='true'"></figure>
   <div class="wrap">
     <div class="hero-copy">
@@ -1333,6 +1333,26 @@ function soltar(c){if(!c)return;c.classList.remove('v95-on');['--v95x','--v95y',
 L.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var c=e.target.closest('.card');if(c!==atual){soltar(atual);atual=c;if(c)c.classList.add('v95-on');}
  if(!c)return;pend={c:c,x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(pintar);},{passive:true});
 L.addEventListener('pointerleave',function(){soltar(atual);atual=null;pend=null;});
-})();</script></body>
+})();</script><script defer src="gsap-11ee9cb9.js"></script><script defer src="ScrollTrigger-9ca25786.js"></script><script id="v96-js">document.addEventListener('DOMContentLoaded',function(){
+if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger);
+var SEL='#lista > .card, .v79-rec, .explorar, .escolhidos, .orcamento, .fora-catalogo, footer';
+function naTela(e){var r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}
+function mostrar(b){gsap.to(b,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.07,overwrite:true,clearProps:'transform,opacity,transition'});}
+function preparar(){
+ var novos=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.dataset.v96;});
+ novos.forEach(function(e){e.dataset.v96='1';});
+ var esconder=novos.filter(function(e){return !naTela(e)&&e.getClientRects().length;});
+ if(!esconder.length)return;
+ gsap.set(esconder,{opacity:0,y:36,transition:'none'});
+ ScrollTrigger.batch(esconder,{start:'top 90%',once:true,onEnter:mostrar});
+}
+preparar();
+var t=0,L=document.getElementById('lista');
+if(L)new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){preparar();ScrollTrigger.refresh();},120);}).observe(L,{childList:true});
+addEventListener('load',function(){ScrollTrigger.refresh();});
+// rede de segurança: nada fica invisível na tela
+setInterval(function(){var p=[].slice.call(document.querySelectorAll('[data-v96]')).filter(function(e){return naTela(e)&&+getComputedStyle(e).opacity<.05;});if(p.length)mostrar(p);},1500);
+});</script></body>
 
 </html>

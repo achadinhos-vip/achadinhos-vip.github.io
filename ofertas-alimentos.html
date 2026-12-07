@@ -1732,6 +1732,26 @@ function soltar(c){if(!c)return;c.classList.remove('v95-on');['--v95x','--v95y',
 L.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var c=e.target.closest('.card');if(c!==atual){soltar(atual);atual=c;if(c)c.classList.add('v95-on');}
  if(!c)return;pend={c:c,x:e.clientX,y:e.clientY};if(!raf)raf=requestAnimationFrame(pintar);},{passive:true});
 L.addEventListener('pointerleave',function(){soltar(atual);atual=null;pend=null;});
-})();</script></body>
+})();</script><script defer src="gsap-11ee9cb9.js"></script><script defer src="ScrollTrigger-9ca25786.js"></script><script id="v96-js">document.addEventListener('DOMContentLoaded',function(){
+if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger);
+var SEL='#lista > .card, .v79-rec, .explorar, .escolhidos, .orcamento, .fora-catalogo, footer';
+function naTela(e){var r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}
+function mostrar(b){gsap.to(b,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.07,overwrite:true,clearProps:'transform,opacity,transition'});}
+function preparar(){
+ var novos=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !e.dataset.v96;});
+ novos.forEach(function(e){e.dataset.v96='1';});
+ var esconder=novos.filter(function(e){return !naTela(e)&&e.getClientRects().length;});
+ if(!esconder.length)return;
+ gsap.set(esconder,{opacity:0,y:36,transition:'none'});
+ ScrollTrigger.batch(esconder,{start:'top 90%',once:true,onEnter:mostrar});
+}
+preparar();
+var t=0,L=document.getElementById('lista');
+if(L)new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){preparar();ScrollTrigger.refresh();},120);}).observe(L,{childList:true});
+addEventListener('load',function(){ScrollTrigger.refresh();});
+// rede de segurança: nada fica invisível na tela
+setInterval(function(){var p=[].slice.call(document.querySelectorAll('[data-v96]')).filter(function(e){return naTela(e)&&+getComputedStyle(e).opacity<.05;});if(p.length)mostrar(p);},1500);
+});</script></body>
 
 </html>
